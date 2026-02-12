@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Secrets & credentials
+.env
+*.pem
+*.key
+secrets/
+
+# Data outputs (keep raw, ignore generated)
+Data/outputs/*
+!Data/outputs/.gitkeep
+Data/interim/*
+!Data/interim/.gitkeep
+Data/processed/*
+!Data/processed/.gitkeep
+
+# Coverage & test artifacts
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Misc
+*.log
+*.bak
+*.tmp
