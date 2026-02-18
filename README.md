@@ -1,74 +1,69 @@
-# CodingLab
+# CodingLab — Catholic Network Tools
 
-A structured personal coding laboratory for experiments, prototypes, utilities, and applied learning.
+A Python-first, governance-hardened repository for building resilient Catholic parish operations tooling across mixed-connectivity contexts in Kenya (e.g., Westlands, Nairobi and Maralal, Samburu).
 
 ## Purpose
 
-CodingLab is a governed monorepo for organizing coding experiments, active projects, reusable utilities, and technical documentation. It enforces quality standards through automated linting, testing, and CI/CD while remaining lightweight enough for rapid experimentation.
+This repository hosts a practical MVP for **Catholic Network Tools**: policy-safe, offline-capable network planning support for parish administration workflows.
 
 ## Quickstart
 
 ```bash
-# Clone
-git clone https://github.com/gabrielmahia/CodingLab.git
-cd CodingLab
-
-# Setup environment
-make setup
-
-# Run linter
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .[dev]
 make lint
-
-# Run tests
 make test
+python -m Active.catholic_network_tools.cli --name "St. Mary" --location "Westlands" --tier high --backup-power
 ```
 
 ## Repository Structure
 
 ```
 CodingLab/
-├── Active/            # Current, actively developed projects
-├── Experiments/       # Exploratory code and prototypes
-├── Utilities/         # Reusable tools and helper modules
-├── Data/
-│   ├── raw/           # Immutable source data
-│   ├── interim/       # Intermediate transformed data
-│   ├── processed/     # Final processed datasets
-│   └── outputs/       # Generated outputs (gitignored)
-├── Docs/
-│   ├── guides/        # How-to guides and tutorials
-│   └── architecture/  # Design docs and ADRs
-├── Tests/             # Smoke and integration tests
-├── Scripts/           # Automation and utility scripts
-├── Config/            # Configuration files
-├── Templates/         # Project and file templates
-└── .github/           # CI/CD workflows and issue templates
+├── Active/
+├── Experiments/
+├── Utilities/
+├── Data/{raw,interim,processed,outputs}/
+├── Docs/{guides,architecture}/
+├── Tests/
+├── Scripts/
+├── Config/
+├── Templates/
+└── .github/
 ```
 
 ## Operating Rules
 
-1. **Every experiment gets its own folder** under `Experiments/` with a README.
-2. **Promoted experiments** move to `Active/` when they mature.
-3. **Reusable code** is extracted into `Utilities/`.
-4. **Raw data is immutable** — never modify files in `Data/raw/`.
-5. **All PRs require passing CI** — linting (ruff) and tests (pytest).
-6. **Secrets never enter the repo** — use `.env` files (gitignored).
+1. Build for constrained infrastructure first; upscale for better-connected sites.
+2. Keep raw datasets immutable in `Data/raw/`.
+3. Prefer small, reversible pull requests.
+4. Protect personally identifiable church records by design.
+5. Keep CI green before merge.
 
 ## Quality Standards
 
-- **Linter**: [Ruff](https://docs.astral.sh/ruff/) for Python
-- **Tests**: [pytest](https://docs.pytest.org/) for smoke and unit tests
-- **Pre-commit**: Hooks for formatting, trailing whitespace, and lint
-- **CI/CD**: GitHub Actions on every push and PR
+- Ruff linting
+- Pytest smoke and behavior tests
+- Pre-commit hooks
+- GitHub Actions CI
+
+## IP Protection
+
+- **License reference:** CC BY-NC-ND 4.0 (`LICENSE`)
+- **AS-IS disclaimer:** software and documentation are provided without warranty.
+- **DEMO vs REAL disclosure:** this repository is a demonstration framework and not a production diocesan system of record.
+- **Ownership statement:** all original contents are owned by Gabriel Mahia unless explicitly noted.
+- Additional policy: see `Docs/architecture/IP_POLICY.md` and `CONTRIBUTOR_LICENSE_AGREEMENT.md`.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+See [SECURITY.md](SECURITY.md).
 
 ## License
 
-This work is licensed under [CC BY-NC-ND 4.0](LICENSE).
+Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International.
